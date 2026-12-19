@@ -1,0 +1,568 @@
+@font-face { font-family: "Playfair Display"; font-weight: 600; font-display: swap; src: url("/fonts/playfair-display-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Prata"; font-weight: 400; font-display: swap; src: url("/fonts/prata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-weight: 400; font-display: swap; src: url("/fonts/lora-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 400; font-display: swap; src: url("/fonts/montserrat-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-display: swap; src: url("/fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --brown: #3f2b20;
+  --light: #f3e6d3;
+  --maroon: #7a1f2e;
+  --paper: #f6f0e3;
+  --ink: #2f2f2f;
+  --soft: #555;
+  --rule: #2f2f2f;
+  --done: #b3aa9b;
+  --frame: #3d2a22;
+  --display: "Playfair Display", Georgia, serif;
+  --title: "Prata", Georgia, serif;
+  --body: "Lora", Georgia, serif;
+  --sans: "Montserrat", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+img { max-width: 100%; display: block; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  background: var(--brown);
+  color: var(--light);
+  text-align: center;
+  padding: 36px 20px 32px;
+}
+
+.masthead a { color: inherit; text-decoration: none; display: block; }
+
+.masthead .icon { width: 64px; height: auto; margin: 0 auto 10px; }
+
+.masthead .name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(30px, 8.5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.masthead .tagline {
+  font-family: var(--sans);
+  font-size: clamp(11px, 3vw, 15px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 14px 0 0;
+}
+
+/* Smaller masthead on recipe pages */
+.masthead.small { padding: 18px 20px 16px; }
+.masthead.small .icon { width: 40px; margin-bottom: 6px; }
+.masthead.small .name { font-size: clamp(20px, 5.6vw, 30px); }
+.masthead.small .tagline { display: none; }
+
+/* ---------- Recipe ---------- */
+.recipe {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 22px 56px;
+}
+
+.recipe h1 {
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: clamp(32px, 8vw, 46px);
+  line-height: 1.15;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.recipe .meta {
+  font-family: var(--title);
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin: 14px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+}
+
+.recipe h2 {
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 36px 0 12px;
+}
+
+.recipe h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  margin: 18px 0 4px;
+}
+
+.hint {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--soft);
+  margin: -6px 0 10px;
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.check-list li {
+  color: var(--soft);
+  padding: 5px 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: color 0.15s;
+}
+
+.check-list li.done {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+.steps { counter-reset: step; }
+
+.steps li {
+  position: relative;
+  padding-left: 34px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step) ".";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 26px;
+  text-align: right;
+}
+
+.notes {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--soft);
+}
+
+.notes li { padding: 4px 0; }
+
+.title-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--brown);
+  color: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 18px;
+}
+
+.title-icon svg { width: 72%; height: auto; }
+
+.awake {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--soft);
+  text-align: center;
+  margin: 48px 0 0;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  margin-top: 16px;
+}
+
+/* Two columns on a tablet or computer, like the book's layout */
+@media (min-width: 760px) {
+  .columns {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+  }
+}
+
+/* ---------- Home page ---------- */
+.home {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.home .section-label {
+  font-family: var(--title);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--maroon);
+}
+
+.recipe-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recipe-list a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4d9c4;
+}
+
+.recipe-list .thumb {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center 15%;
+  background: var(--brown);
+}
+
+.recipe-list .placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--light);
+}
+
+.recipe-list .placeholder svg { width: 70%; height: auto; margin: 0; }
+
+.recipe-list .info { min-width: 0; }
+
+.recipe-list .title {
+  font-family: var(--title);
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.recipe-list .sub {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-top: 5px;
+}
+
+.empty { color: var(--soft); }
+
+/* ---------- Categories ---------- */
+a.section-label {
+  display: block;
+  color: var(--maroon);
+  text-decoration: none;
+}
+
+.home .recipe-list + .section-label { margin-top: 40px; }
+
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.cat-head .title-icon { margin: 0; flex: 0 0 64px; }
+
+.cat-title {
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: clamp(28px, 7.5vw, 40px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* ---------- Converter ---------- */
+.convert .tabs {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 4px;
+}
+
+.tab {
+  flex: 1;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 8px;
+  border: 2px solid var(--brown);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--brown);
+  cursor: pointer;
+}
+
+.tab.on { background: var(--brown); color: var(--light); }
+
+.step-label {
+  display: block;
+  font-family: var(--title);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 26px 0 10px;
+}
+
+.step-label .opt {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--soft);
+}
+
+.amount-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.amount-row input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--title);
+  font-size: 40px;
+  line-height: 1;
+  padding: 12px 16px;
+  border: 2px solid var(--brown);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.amount-row input:focus { outline: 3px solid var(--maroon); outline-offset: 1px; }
+.amount-row input.bad { border-color: #b3261e; }
+
+.clear {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  background: #e9dfca;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  min-width: 58px;
+  padding: 11px 14px;
+  border: 2px solid #dccfb7;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip.on {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: var(--light);
+}
+
+.seg { display: flex; gap: 8px; }
+.seg .chip { font-size: 20px; padding: 0 18px; border-radius: 12px; }
+
+.convert select {
+  width: 100%;
+  font-family: var(--body);
+  font-size: 19px;
+  padding: 14px 44px 14px 16px;
+  border: 2px solid #dccfb7;
+  border-radius: 12px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233f2b20' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center / 14px 10px;
+  color: var(--ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.answer {
+  background: var(--brown);
+  color: #fff;
+  border-radius: 16px;
+  padding: 20px 20px 16px;
+  margin-top: 26px;
+}
+
+.answer.empty { display: none; }
+
+.answer .echo {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #d9c8b8;
+  margin: 0 0 4px;
+}
+
+.answer .big {
+  font-family: var(--title);
+  color: var(--light);
+  font-size: clamp(30px, 9vw, 44px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.answer .big-sub {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: #f3eadf;
+  margin: 8px 0 0;
+}
+
+.answer .big-sub:empty, .answer .hint:empty, .answer .echo:empty { display: none; }
+
+.answer .hint {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--light);
+  margin: 12px 0 0;
+}
+
+.results {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.results:empty { display: none; }
+
+.results li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 19px;
+}
+
+.results li:last-child { border-bottom: none; }
+.results .val { font-family: var(--title); font-size: 22px; }
+.results .unit { font-family: var(--sans); font-size: 14px; color: #d9c8b8; }
+.results .approx { margin-left: auto; font-family: var(--sans); font-size: 14px; color: var(--light); }
+
+.fine {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--soft);
+  margin: 18px 2px 0;
+}
+
+.table-label {
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 32px 0 8px;
+}
+
+.oven {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18px;
+}
+
+.oven th {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+  text-align: left;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.oven td {
+  padding: 9px 6px;
+  border-bottom: 1px solid #e4d9c4;
+}
+
+.oven td:first-child { font-family: var(--title); }
+
+.tools-list { margin-top: 0; }
+
+/* Numbers and fractions in the converter use the phone's own font,
+   which has every fraction character (⅓, ⅛, ...) drawn properly. */
+.convert .amount-row input,
+.convert .answer .big,
+.convert .results .val,
+.convert .results .approx,
+.convert .chip,
+.convert .oven td {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.convert .answer .big { font-weight: 600; font-size: clamp(28px, 8vw, 40px); }
+.convert .results .val { font-weight: 600; font-size: 21px; }
+.convert .amount-row input { font-weight: 600; }
+
+/* Even grids so the buttons line up */
+#units-vol, #units-wt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#units-vol .chip, #units-wt .chip { min-width: 0; padding: 12px 0; }
+.nowrap { white-space: nowrap; }

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3f2b20">
+  <title>Recipes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="home" id="home"></main>
+
+  <script src="/recipes.js"></script>
+  <script src="/site.js"></script>
+  <script>
+    renderMasthead(false);
+    document.title = window.SITE_NAME || "Recipes";
+
+    var home = document.getElementById("home");
+    var recipes = window.RECIPES || [];
+    var categories = window.CATEGORIES || [];
+
+    if (recipes.length === 0) {
+      home.appendChild(el("p", "empty", "No recipes yet."));
+    }
+
+    // One section per category, then anything without a category
+    var used = {};
+    categories.forEach(function (c) {
+      var inCat = recipes.filter(function (r) { return r.category === c.slug; });
+      if (!inCat.length) return;
+      inCat.forEach(function (r) { used[r.slug] = true; });
+      var label = el("a", "section-label");
+      label.href = "/c/" + c.slug;
+      label.textContent = c.title;
+      home.appendChild(label);
+      home.appendChild(recipeList(inCat));
+    });
+
+    var other = recipes.filter(function (r) { return !used[r.slug]; });
+    if (other.length) {
+      home.appendChild(el("p", "section-label", categories.length ? "More" : "Recipes"));
+      home.appendChild(recipeList(other));
+    }
+
+    // Kitchen tools
+    var toolsLabel = el("a", "section-label", "Kitchen Tools");
+    toolsLabel.href = "/convert";
+    home.appendChild(toolsLabel);
+    var tools = el("ul", "recipe-list");
+    var li = el("li");
+    var a = el("a");
+    a.href = "/convert";
+    var badge = el("div", "thumb placeholder");
+    badge.innerHTML = recipeIcon("scale");
+    a.appendChild(badge);
+    var info = el("div", "info");
+    info.appendChild(el("div", "title", "Conversions"));
+    info.appendChild(el("div", "sub", "Cups, grams, spoons, oven temps"));
+    a.appendChild(info);
+    li.appendChild(a);
+    tools.appendChild(li);
+    home.appendChild(tools);
+  </script>
+</body>
+</html>

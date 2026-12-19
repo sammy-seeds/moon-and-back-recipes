@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3f2b20">
+  <title>Recipes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="home" id="page"></main>
+
+  <script src="/recipes.js"></script>
+  <script src="/site.js"></script>
+  <script>
+    renderMasthead(true);
+    var siteName = window.SITE_NAME || "Recipes";
+    var page = document.getElementById("page");
+
+    // Works with /c/breads (on Netlify) or category.html?c=breads (anywhere)
+    var params = new URLSearchParams(location.search);
+    var slug = params.get("c");
+    if (!slug) {
+      var parts = location.pathname.split("/").filter(Boolean);
+      slug = parts[parts.length - 1];
+    }
+    slug = (slug || "").toLowerCase();
+
+    var cat = (window.CATEGORIES || []).find(function (c) { return c.slug === slug; });
+
+    if (!cat) {
+      document.title = siteName;
+      page.appendChild(el("p", "section-label", "Category not found"));
+    } else {
+      document.title = cat.title + " · " + siteName;
+
+      var head = el("div", "cat-head");
+      var badge = el("div", "title-icon");
+      badge.innerHTML = recipeIcon(cat.icon);
+      head.appendChild(badge);
+      head.appendChild(el("h1", "cat-title", cat.title));
+      page.appendChild(head);
+
+      var inCat = (window.RECIPES || []).filter(function (r) { return r.category === cat.slug; });
+      if (inCat.length) {
+        page.appendChild(recipeList(inCat));
+      } else {
+        page.appendChild(el("p", "empty", "No recipes here yet."));
+      }
+    }
+
+    var back = el("a", "back", "All recipes");
+    back.href = "/";
+    back.style.marginTop = "32px";
+    page.appendChild(back);
+  </script>
+</body>
+</html>

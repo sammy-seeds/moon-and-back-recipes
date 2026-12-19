@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3f2b20">
+  <title>Recipe</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="page"></div>
+
+  <script src="/recipes.js"></script>
+  <script src="/site.js"></script>
+  <script>
+    renderMasthead(true);
+    var siteName = window.SITE_NAME || "Recipes";
+    var page = document.getElementById("page");
+
+    // Works with /r/portobello (on Netlify) or recipe.html?r=portobello (anywhere)
+    var params = new URLSearchParams(location.search);
+    var slug = params.get("r");
+    if (!slug) {
+      var parts = location.pathname.split("/").filter(Boolean);
+      slug = parts[parts.length - 1];
+    }
+    slug = (slug || "").toLowerCase();
+
+    var recipe = (window.RECIPES || []).find(function (r) {
+      return r.slug.toLowerCase() === slug;
+    });
+
+    // Tap a line to cross it off. Remembered for 12 hours on this phone.
+    var storeKey = "moon-done-" + slug;
+    var done = {};
+    try {
+      var saved = JSON.parse(localStorage.getItem(storeKey) || "null");
+      if (saved && Date.now() - saved.t < 12 * 60 * 60 * 1000) done = saved.d || {};
+    } catch (e) {}
+
+    function save() {
+      try { localStorage.setItem(storeKey, JSON.stringify({ t: Date.now(), d: done })); } catch (e) {}
+    }
+
+    function checkList(items, prefix, isSteps) {
+      var frag = document.createDocumentFragment();
+      var listTag = isSteps ? "ol" : "ul";
+      var cls = "check-list" + (isSteps ? " steps" : "");
+      var ul = el(listTag, cls);
+      frag.appendChild(ul);
+      items.forEach(function (text, i) {
+        if (text.indexOf("## ") === 0) {
+          frag.appendChild(el("h3", null, text.slice(3)));
+          ul = el(listTag, cls);
+          frag.appendChild(ul);
+          return;
+        }
+        var id = prefix + i;
+        var li = el("li", done[id] ? "done" : "", text);
+        li.addEventListener("click", function () {
+          done[id] = !done[id];
+          li.classList.toggle("done", !!done[id]);
+          save();
+        });
+        ul.appendChild(li);
+      });
+      return frag;
+    }
+
+    if (!recipe) {
+      document.title = siteName;
+      var miss = el("main", "recipe");
+      miss.appendChild(el("h1", null, "Recipe not found"));
+      var back = el("a", "back", "See all recipes");
+      back.href = "/";
+      miss.appendChild(back);
+      page.appendChild(miss);
+    } else {
+      document.title = recipe.title + " · " + siteName;
+
+      var main = el("main", "recipe");
+      var badge = el("div", "title-icon");
+      badge.innerHTML = recipeIcon(recipe.icon);
+      main.appendChild(badge);
+      main.appendChild(el("h1", null, recipe.title));
+
+      var bits = [recipe.serves, recipe.time].filter(Boolean);
+      if (bits.length) {
+        var meta = el("div", "meta");
+        bits.forEach(function (b) { meta.appendChild(el("span", null, b)); });
+        main.appendChild(meta);
+      }
+
+      var cols = el("div", "columns");
+
+      var left = el("div");
+      left.appendChild(el("h2", null, "Ingredients"));
+      left.appendChild(el("p", "hint", "Tap to cross things off"));
+      left.appendChild(checkList(recipe.ingredients || [], "i", false));
+      cols.appendChild(left);
+
+      var right = el("div");
+      if (recipe.steps && recipe.steps.length) {
+        right.appendChild(el("h2", null, "Directions"));
+        right.appendChild(checkList(recipe.steps, "s", true));
+      }
+      if (recipe.notes && recipe.notes.length) {
+        right.appendChild(el("h2", null, "Notes"));
+        var nl = el("ul", "notes");
+        recipe.notes.forEach(function (n) { nl.appendChild(el("li", null, n)); });
+        right.appendChild(nl);
+      }
+      cols.appendChild(right);
+
+      main.appendChild(cols);
+
+      var awake = el("p", "awake", "");
+      main.appendChild(awake);
+      var home = el("a", "back", "All recipes");
+      home.href = "/";
+      main.appendChild(home);
+
+      page.appendChild(main);
+
+      // Keep the screen on while she cooks
+      function keepAwake() {
+        if (!("wakeLock" in navigator)) return;
+        navigator.wakeLock.request("screen").then(function (l) {
+          awake.textContent = "Screen stays on while this page is open";
+          l.addEventListener("release", function () { awake.textContent = ""; });
+        }).catch(function () {});
+      }
+      keepAwake();
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") keepAwake();
+      });
+    }
+  </script>
+</body>
+</html>

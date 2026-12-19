@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3f2b20">
+  <title>Conversions</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="home convert">
+    <div class="cat-head">
+      <div class="title-icon" id="title-icon"></div>
+      <h1 class="cat-title">Conversions</h1>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab" data-tab="amounts">Amounts</button>
+      <button type="button" class="tab" data-tab="temps">Oven temps</button>
+    </div>
+
+    <!-- Amounts -->
+    <section id="panel-amounts">
+      <label class="step-label" for="amount">How much?</label>
+      <div class="amount-row">
+        <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+        <button type="button" class="clear" id="clear" aria-label="Clear">Clear</button>
+      </div>
+
+      <p class="step-label">Of what unit?</p>
+      <div class="chip-row" id="units-vol"></div>
+      <div class="chip-row" id="units-wt"></div>
+
+      <label class="step-label" for="ingredient">Ingredient <span class="opt">(needed for cups ↔ grams)</span></label>
+      <select id="ingredient"></select>
+
+      <div class="answer" id="answer">
+        <p class="echo" id="echo"></p>
+        <p class="big" id="big"></p>
+        <p class="big-sub" id="big-sub"></p>
+        <p class="hint" id="hint"></p>
+        <ul class="results" id="results"></ul>
+      </div>
+
+      <p class="fine">
+        Unit math uses exact US and metric definitions. Ingredient weights assume you
+        spoon dry ingredients into the cup and level it off. Weights come from King Arthur
+        Baking's ingredient chart, and liquids use their measured density.
+      </p>
+    </section>
+
+    <!-- Oven temps -->
+    <section id="panel-temps" hidden>
+      <label class="step-label" for="temp">Temperature</label>
+      <div class="amount-row">
+        <input id="temp" type="text" inputmode="decimal" autocomplete="off" placeholder="350">
+        <div class="seg">
+          <button type="button" class="chip" data-temp="F">°F</button>
+          <button type="button" class="chip" data-temp="C">°C</button>
+        </div>
+      </div>
+
+      <div class="answer" id="temp-answer">
+        <p class="big" id="temp-out"></p>
+        <p class="big-sub" id="temp-sub"></p>
+      </div>
+
+      <h2 class="table-label">Common oven temps</h2>
+      <table class="oven">
+        <thead><tr><th>Regular</th><th>Celsius</th><th>Convection</th></tr></thead>
+        <tbody id="oven-rows"></tbody>
+      </table>
+      <p class="fine">Convection (fan) ovens cook hotter, so set them about 25°F lower.</p>
+    </section>
+
+    <a class="back" href="/" style="margin-top:32px">All recipes</a>
+  </main>
+
+  <script src="/recipes.js"></script>
+  <script src="/ingredients.js"></script>
+  <script src="/site.js"></script>
+  <script>
+    renderMasthead(true);
+    document.title = "Conversions · " + (window.SITE_NAME || "Recipes");
+    document.getElementById("title-icon").innerHTML = recipeIcon("scale");
+  </script>
+  <script src="/convert.js"></script>
+</body>
+</html>
